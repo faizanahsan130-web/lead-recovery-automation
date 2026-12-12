@@ -1,0 +1,1189 @@
+{
+  "active": false,
+  "connections": {
+    "Webhook — Lead Intake": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Set — Normalize Lead",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Manual Trigger — Test Run": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Set — Normalize Lead",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Set — Normalize Lead": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request — Trigger Voice Call",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request — Trigger Voice Call": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Respond — Call Triggered",
+            "type": "main"
+          },
+          {
+            "index": 0,
+            "node": "Wait — Call In Progress",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait — Call In Progress": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request — Fetch Call Outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request — Fetch Call Outcome": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent — Qualify Lead From Call",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent — Qualify Lead From Call",
+            "type": "ai_languageModel"
+          }
+        ]
+      ]
+    },
+    "AI Agent — Qualify Lead From Call": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code — Parse Qualification",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code — Parse Qualification": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "IF — Qualified?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "IF — Qualified?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request — Check Calendar Availability",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Set — Flag for Human Review",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Set — Flag for Human Review": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Log Review Queue",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request — Check Calendar Availability": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code — Pick First Slot",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code — Pick First Slot": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request — Book Appointment",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request — Book Appointment": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code — Attach Booking",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code — Attach Booking": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "IF — Booking OK?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "IF — Booking OK?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code — Build Confirmation",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Set — Booking Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Set — Booking Failed": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Log Review Queue",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code — Build Confirmation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Gmail — Send Confirmation",
+            "type": "main"
+          },
+          {
+            "index": 0,
+            "node": "HubSpot — Upsert Contact",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Gmail — Send Confirmation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Log Appointment",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Google Sheets — Log Appointment": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait — Reminder Delay",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait — Reminder Delay": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Gmail — Send Reminder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Gmail — Send Reminder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait — No-Show Check Delay",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait — No-Show Check Delay": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request — Get Booking Status",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request — Get Booking Status": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code — Compute No-Show",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code — Compute No-Show": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "IF — No-Show?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "IF — No-Show?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code — Build No-Show Follow-up",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Set — Attended Summary",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code — Build No-Show Follow-up": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Gmail — Send No-Show Follow-up",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Gmail — Send No-Show Follow-up": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Gmail — Notify Staff",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Gmail — Notify Staff": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Log Outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Set — Attended Summary": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Log Outcome",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "name": "Lead Recovery System (Retell + Gemini + Cal.com)",
+  "nodes": [
+    {
+      "id": "webhook-lead-intake",
+      "name": "Webhook — Lead Intake",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {},
+        "path": "lead-recovery",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        240,
+        480
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2
+    },
+    {
+      "id": "manual-test",
+      "name": "Manual Trigger — Test Run",
+      "parameters": {},
+      "position": [
+        240,
+        720
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "normalize-lead",
+      "name": "Set — Normalize Lead",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-source",
+              "name": "source",
+              "type": "string",
+              "value": "={{ ($json.body && $json.body.source) || $json.source || 'website' }}"
+            },
+            {
+              "id": "a-name",
+              "name": "name",
+              "type": "string",
+              "value": "={{ ($json.body && $json.body.name) || $json.name || '' }}"
+            },
+            {
+              "id": "a-business",
+              "name": "business_name",
+              "type": "string",
+              "value": "={{ ($json.body && $json.body.business_name) || $json.business_name || '' }}"
+            },
+            {
+              "id": "a-email",
+              "name": "email",
+              "type": "string",
+              "value": "={{ ($json.body && $json.body.email) || $json.email || '' }}"
+            },
+            {
+              "id": "a-phone",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ ($json.body && $json.body.phone) || $json.phone || '' }}"
+            },
+            {
+              "id": "a-message",
+              "name": "message",
+              "type": "string",
+              "value": "={{ ($json.body && $json.body.message) || $json.message || '' }}"
+            },
+            {
+              "id": "a-agency",
+              "name": "agency_name",
+              "type": "string",
+              "value": "PASTE_YOUR_COMPANY_NAME_HERE"
+            },
+            {
+              "id": "a-sample",
+              "name": "is_sample",
+              "type": "boolean",
+              "value": "={{ ($json.body && $json.body.sample) || $json.sample || false }}"
+            }
+          ]
+        },
+        "duplicateItem": false,
+        "includeOtherFields": false,
+        "mode": "manual",
+        "options": {}
+      },
+      "position": [
+        480,
+        480
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "trigger-voice-call",
+      "name": "HTTP Request — Trigger Voice Call",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.retellai.com/v2/create-phone-call",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ from_number: 'PASTE_YOUR_TWILIO_DUTCH_NUMBER_HERE', to_number: $json.phone, override_agent_id: 'PASTE_YOUR_RETELL_AGENT_ID_HERE', retell_llm_dynamic_variables: { lead_name: $json.name, business_name: $json.business_name, lead_message: $json.message, agency_name: $json.agency_name } }) }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer PASTE_YOUR_RETELL_API_KEY_HERE"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "position": [
+        720,
+        480
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "continueOnFail": true
+    },
+    {
+      "id": "respond-call-triggered",
+      "name": "Respond — Call Triggered",
+      "parameters": {
+        "options": {},
+        "respondWith": "text",
+        "responseBody": "Lead received — voice call triggered.",
+        "responseCode": 200
+      },
+      "position": [
+        720,
+        720
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4
+    },
+    {
+      "id": "wait-call",
+      "name": "Wait — Call In Progress",
+      "parameters": {
+        "amount": 5,
+        "unit": "minutes"
+      },
+      "position": [
+        960,
+        480
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "fetch-call-outcome",
+      "name": "HTTP Request — Fetch Call Outcome",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.retellai.com/v2/get-call/' + ($json.call_id || '') }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer PASTE_YOUR_RETELL_API_KEY_HERE"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "position": [
+        1200,
+        480
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "continueOnFail": true
+    },
+    {
+      "id": "ai-agent-qualify",
+      "name": "AI Agent — Qualify Lead From Call",
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a lead-qualification assistant for a Dutch AI services company. Be strict and factual: qualify only from the call transcript given, never invent a name, email, phone or appointment time. Return STRICT JSON only."
+        },
+        "promptType": "define",
+        "text": "=Qualify this lead from the voice call with them. Return STRICT JSON only, no markdown, no extra text: {\"category\": \"qualified\" | \"unqualified\" | \"unsure\", \"confidence\": 0-100, \"summary\": \"...\", \"appointment_preference\": \"...\", \"reason\": \"...\"}\n\nRules (use ONLY the data given, never invent a name, email, phone or appointment time):\n- qualified: the lead asked for the service, is a real service business in NL/EU, and wants an appointment or a call back.\n- unqualified: not interested, wrong number, or not a service business.\n- unsure: no clear answer, call failed, no transcript, or the call was still in progress when checked. Score 0-30.\n- confidence 70+ only when the transcript clearly shows interest and a real business.\n- appointment_preference: any day/time the lead mentioned, or empty string.\n- summary: one short sentence in English.\n\nCall data: {{ JSON.stringify($json) }}"
+      },
+      "position": [
+        1440,
+        480
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.9
+    },
+    {
+      "id": "gemini-chat-model",
+      "name": "Google Gemini Chat Model",
+      "parameters": {
+        "modelName": "gemini-1.5-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "position": [
+        1440,
+        680
+      ],
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1
+    },
+    {
+      "id": "parse-qualification",
+      "name": "Code — Parse Qualification",
+      "parameters": {
+        "jsCode": "const raw = $input.first().json.output || '';\nlet text = String(raw).replace(/```json|```/g, '').trim();\nlet data = null;\ntry { data = JSON.parse(text); } catch (e) {\n  const m = text.match(/\\{[\\s\\S]*\\}/);\n  try { data = m ? JSON.parse(m[0]) : null; } catch (e2) { data = null; }\n}\nif (!data || typeof data !== 'object') {\n  data = { category: 'unsure', confidence: 0, summary: 'Could not parse AI output', appointment_preference: '', reason: 'parse failed' };\n}\ndata.confidence = Number(data.confidence) || 0;\nif (!['qualified', 'unqualified', 'unsure'].includes(data.category)) data.category = 'unsure';\nconst lead = $('Set — Normalize Lead').first().json;\nreturn [{ json: { ...$input.first().json, ...data,\n  name: lead.name, email: lead.email, phone: lead.phone,\n  business_name: lead.business_name, source: lead.source,\n  lead_message: lead.message, agency_name: lead.agency_name } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        1680,
+        480
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "if-qualified",
+      "name": "IF — Qualified?",
+      "parameters": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "id": "c-cat",
+            "leftValue": "={{ $json.category }}",
+            "operator": {
+              "operation": "equals",
+              "type": "string"
+            },
+            "rightValue": "qualified"
+          },
+          {
+            "id": "c-score",
+            "leftValue": "={{ $json.confidence }}",
+            "operator": {
+              "operation": "largerEqual",
+              "type": "number"
+            },
+            "rightValue": 70
+          }
+        ],
+        "options": {
+          "caseSensitive": true,
+          "leftValue": "",
+          "typeValidation": "loose"
+        }
+      },
+      "position": [
+        1920,
+        480
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "flag-review",
+      "name": "Set — Flag for Human Review",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-status",
+              "name": "status",
+              "type": "string",
+              "value": "needs_review"
+            },
+            {
+              "id": "a-reason",
+              "name": "reviewReason",
+              "type": "string",
+              "value": "={{ 'confidence ' + $json.confidence + ', category ' + $json.category + ': ' + $json.summary }}"
+            }
+          ]
+        },
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "mode": "manual",
+        "options": {}
+      },
+      "position": [
+        2160,
+        720
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "log-review",
+      "name": "Google Sheets — Log Review Queue",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Review Queue",
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "position": [
+        2400,
+        720
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "check-availability",
+      "name": "HTTP Request — Check Calendar Availability",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.cal.com/v1/slots?apiKey=PASTE_YOUR_CALCOM_API_KEY_HERE&eventTypeId=PASTE_YOUR_EVENT_TYPE_ID_HERE&startTime=' + encodeURIComponent(new Date(Date.now() + 24*60*60*1000).toISOString()) + '&endTime=' + encodeURIComponent(new Date(Date.now() + 8*24*60*60*1000).toISOString()) }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "position": [
+        2160,
+        480
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "continueOnFail": true
+    },
+    {
+      "id": "pick-slot",
+      "name": "Code — Pick First Slot",
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst slotsObj = data.slots || {};\nconst times = [];\nfor (const day of Object.keys(slotsObj)) {\n  for (const s of slotsObj[day]) {\n    if (s && s.time) times.push(s.time);\n  }\n}\ntimes.sort();\nif (times.length === 0) {\n  return [{ json: { ...data, slot_found: 0 } }];\n}\nconst start = new Date(times[0]);\nconst end = new Date(start.getTime() + 30 * 60 * 1000);\nreturn [{ json: { ...data, slot_found: 1,\n  appointment_start: start.toISOString(),\n  appointment_end: end.toISOString() } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        2400,
+        480
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "book-appointment",
+      "name": "HTTP Request — Book Appointment",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.cal.com/v1/bookings",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ eventTypeId: 'PASTE_YOUR_EVENT_TYPE_ID_HERE', start: $json.appointment_start, end: $json.appointment_end, timeZone: 'Europe/Amsterdam', language: 'en', responses: { name: $json.name, email: $json.email, notes: 'Lead Recovery - call qualified, score ' + $json.confidence }, metadata: { lead_source: $json.source || 'webhook' } }) }}"
+      },
+      "position": [
+        2640,
+        480
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "continueOnFail": true
+    },
+    {
+      "id": "if-booking-ok",
+      "name": "IF — Booking OK?",
+      "parameters": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "id": "c-booked",
+            "leftValue": "={{ $json.id }}",
+            "operator": {
+              "operation": "isNotEmpty",
+              "type": "string"
+            },
+            "rightValue": ""
+          }
+        ],
+        "options": {
+          "caseSensitive": true,
+          "leftValue": "",
+          "typeValidation": "loose"
+        }
+      },
+      "position": [
+        2880,
+        480
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "booking-failed",
+      "name": "Set — Booking Failed",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-status",
+              "name": "status",
+              "type": "string",
+              "value": "booking_failed"
+            },
+            {
+              "id": "a-reason",
+              "name": "reviewReason",
+              "type": "string",
+              "value": "={{ 'No slot found or Cal.com booking failed for ' + $json.name }}"
+            }
+          ]
+        },
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "mode": "manual",
+        "options": {}
+      },
+      "position": [
+        3120,
+        720
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "attach-booking",
+      "name": "Code — Attach Booking",
+      "parameters": {
+        "jsCode": "const booking = $input.first().json;\nconst picked = $('Code — Pick First Slot').first().json;\nconst lead = $('Set — Normalize Lead').first().json;\nreturn [{ json: { ...lead, ...picked,\n  booking_id: booking.id || '',\n  booking_uid: booking.uid || '',\n  booking_status: booking.status || '',\n  booking_response: booking } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        3120,
+        480
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "hubspot-upsert",
+      "name": "HubSpot — Upsert Contact",
+      "parameters": {
+        "additionalFields": {
+          "firstname": "={{ $json.name.split(' ')[0] }}",
+          "lastname": "={{ $json.name.split(' ').slice(1).join(' ') }}",
+          "phone": "={{ $json.phone }}"
+        },
+        "email": "={{ $json.email }}",
+        "operation": "upsert",
+        "resource": "contact"
+      },
+      "position": [
+        3360,
+        720
+      ],
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 1
+    },
+    {
+      "id": "build-confirmation",
+      "name": "Code — Build Confirmation",
+      "parameters": {
+        "jsCode": "const j = $input.first().json;\nconst start = new Date(j.appointment_start);\nconst when = start.toLocaleString('en-GB', { timeZone: 'Europe/Amsterdam', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });\nconst subject = 'Your appointment is confirmed — ' + (j.agency_name || 'our team');\nconst body = 'Hi ' + (j.name || 'there') + ',\\n\\nYour appointment is confirmed for ' + when + ' (Amsterdam time).\\n\\nWe will call you at ' + (j.phone || 'your number') + ' if anything changes. If you need to reschedule, just reply to this email.\\n\\nBest regards,\\n' + (j.agency_name || 'The team');\nreturn [{ json: { ...j, email_subject: subject, email_body: body, appointment_when: when } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        3360,
+        480
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "send-confirmation",
+      "name": "Gmail — Send Confirmation",
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ $json.email_subject }}",
+        "emailType": "text",
+        "message": "={{ $json.email_body }}",
+        "options": {}
+      },
+      "position": [
+        3600,
+        480
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "log-appointment",
+      "name": "Google Sheets — Log Appointment",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Appointments",
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "position": [
+        3840,
+        480
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "wait-reminder",
+      "name": "Wait — Reminder Delay",
+      "parameters": {
+        "amount": 24,
+        "unit": "hours"
+      },
+      "position": [
+        4080,
+        480
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "send-reminder",
+      "name": "Gmail — Send Reminder",
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ 'Reminder: your appointment ' + $json.appointment_when }}",
+        "emailType": "text",
+        "message": "={{ 'Hi ' + $json.name + ',\\n\\nJust a reminder about your appointment on ' + $json.appointment_when + ' (Amsterdam time).\\n\\nIf you need to reschedule, just reply to this email.\\n\\nBest regards,\\n' + ($json.agency_name || 'The team') }}",
+        "options": {}
+      },
+      "position": [
+        4320,
+        480
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "wait-noshow",
+      "name": "Wait — No-Show Check Delay",
+      "parameters": {
+        "amount": 2,
+        "unit": "hours"
+      },
+      "position": [
+        4560,
+        480
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "get-booking-status",
+      "name": "HTTP Request — Get Booking Status",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://api.cal.com/v1/bookings/' + $json.booking_id + '?apiKey=PASTE_YOUR_CALCOM_API_KEY_HERE' }}",
+        "authentication": "none",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "position": [
+        4800,
+        480
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "continueOnFail": true
+    },
+    {
+      "id": "compute-noshow",
+      "name": "Code — Compute No-Show",
+      "parameters": {
+        "jsCode": "const j = $input.first().json;\nconst status = String(j.status || j.booking_status || 'unknown').toLowerCase();\nconst end = j.appointment_end ? new Date(j.appointment_end) : null;\nconst now = new Date();\nlet noShow = 0;\nlet reason = '';\nif (status === 'cancelled' || status === 'rejected') {\n  reason = 'Booking was ' + status + ' - no follow-up needed.';\n} else if (end && now > end) {\n  noShow = 1;\n  reason = 'Appointment time passed and booking is still ' + status + ' - treated as no-show.';\n} else {\n  reason = 'Appointment has not ended yet - logged as held/pending.';\n}\nreturn [{ json: { ...j, no_show: noShow, noshow_reason: reason, booking_status: status } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        5040,
+        480
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "if-noshow",
+      "name": "IF — No-Show?",
+      "parameters": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "id": "c-noshow",
+            "leftValue": "={{ $json.no_show }}",
+            "operator": {
+              "operation": "equals",
+              "type": "number"
+            },
+            "rightValue": 1
+          }
+        ],
+        "options": {
+          "caseSensitive": true,
+          "leftValue": "",
+          "typeValidation": "loose"
+        }
+      },
+      "position": [
+        5280,
+        480
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "build-noshow-followup",
+      "name": "Code — Build No-Show Follow-up",
+      "parameters": {
+        "jsCode": "const j = $input.first().json;\nconst subject = 'We missed you — shall we reschedule?';\nconst body = 'Hi ' + (j.name || 'there') + ',\\n\\nWe had you booked for ' + (j.appointment_when || 'your appointment') + ' and it looks like we missed each other.\\n\\nNo problem at all — reply to this email with a time that suits you and we will rebook you.\\n\\nBest regards,\\n' + (j.agency_name || 'The team');\nreturn [{ json: { ...j, followup_subject: subject, followup_body: body } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        5520,
+        480
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "send-noshow-followup",
+      "name": "Gmail — Send No-Show Follow-up",
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ $json.followup_subject }}",
+        "emailType": "text",
+        "message": "={{ $json.followup_body }}",
+        "options": {}
+      },
+      "position": [
+        5760,
+        480
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "notify-staff",
+      "name": "Gmail — Notify Staff",
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "PASTE_YOUR_STAFF_EMAIL_HERE",
+        "subject": "={{ 'No-show: ' + $json.name + ' — ' + $json.appointment_when }}",
+        "emailType": "text",
+        "message": "={{ 'Lead ' + $json.name + ' (' + $json.email + ', ' + $json.phone + ') did not attend the appointment on ' + $json.appointment_when + '. A reschedule email was sent. Booking ID: ' + $json.booking_id }}",
+        "options": {}
+      },
+      "position": [
+        6000,
+        480
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "attended-summary",
+      "name": "Set — Attended Summary",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-status",
+              "name": "status",
+              "type": "string",
+              "value": "attended"
+            },
+            {
+              "id": "a-reason",
+              "name": "reviewReason",
+              "type": "string",
+              "value": "={{ 'Appointment held: ' + $json.appointment_when }}"
+            }
+          ]
+        },
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "mode": "manual",
+        "options": {}
+      },
+      "position": [
+        5520,
+        720
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "log-outcome",
+      "name": "Google Sheets — Log Outcome",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Outcomes",
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "position": [
+        6240,
+        480
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "note-how",
+      "name": "Note: How This Works",
+      "parameters": {
+        "content": "LEAD RECOVERY: Webhook lead (Meta/Google form) -> voice call triggered within 60s (Retell/Vapi) -> transcript -> ONE Gemini call qualifies (qualified/unqualified/unsure, 0-100) -> qualified only: Cal.com slot + booking -> confirmation + 24h reminder + no-show check -> follow-up + staff alert -> Sheets log. Unsure/unqualified NEVER auto-book: they go to the Review Queue sheet for a human.",
+        "height": 200,
+        "width": 1400
+      },
+      "position": [
+        240,
+        180
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "note-setup",
+      "name": "Note: Setup - Placeholders",
+      "parameters": {
+        "content": "REPLACE BEFORE FIRST RUN (no real keys in this file): Retell API key + agent ID + Dutch Twilio number in 'Trigger Voice Call'; Cal.com API key + event type ID in the 3 Cal.com nodes; Google Sheet ID in all 4 Sheets nodes (tabs: Review Queue, Appointments, Outcomes); staff email in 'Notify Staff'; agency name in 'Normalize Lead'; sample phone in Manual Trigger. Connect Gmail, HubSpot and Google Sheets credentials in n8n itself.",
+        "height": 200,
+        "width": 1400
+      },
+      "position": [
+        240,
+        880
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "note-gdpr",
+      "name": "Note: 60-Second Rule + GDPR",
+      "parameters": {
+        "content": "60s TARGET = time from webhook to the voice-call API request. The actual call also depends on Retell/Vapi + Twilio. GDPR / EU AI Act Art. 50: the voice agent MUST disclose it is AI at the start of every call (set in the Retell/Vapi agent prompt - see README script). EU data hosting, data minimisation, sub-processor agreement. Dutch numbers, call forwarding and voicemail detection are platform-side (Retell/Vapi + Twilio), not in n8n.",
+        "height": 200,
+        "width": 1400
+      },
+      "position": [
+        3120,
+        180
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {
+    "Manual Trigger — Test Run": [
+      {
+        "json": {
+          "name": "Sanne de Vries",
+          "business_name": "Kapsalon Mooi Haar",
+          "email": "sanne.demo@example.com",
+          "phone": "+31 20 555 0100",
+          "source": "Meta lead form",
+          "message": "Wij missen veel telefoontjes als de salon druk is. Kunnen jullie helpen met het terugbellen van gemiste leads?",
+          "sample": true
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null
+}
